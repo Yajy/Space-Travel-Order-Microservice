@@ -59,6 +59,7 @@ message MakePaymentResponse {
   string payment_status = 13;
   bool success = 14;
     string message = 15;
+    int32 number_of_seats = 16;
 }
 
 service OrderService {

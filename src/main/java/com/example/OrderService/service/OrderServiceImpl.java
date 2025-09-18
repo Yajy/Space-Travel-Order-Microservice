@@ -47,6 +47,7 @@ public class OrderServiceImpl implements OrderService {
                 OrderEntity order = OrderMapper.fromCreateOrderRequest(request, flightDetails);
                 order.setCreateTime(LocalDateTime.now());
                 order.setUpdateTime(LocalDateTime.now());
+                logger.info("Departure Date from Request is: {}", request.getDepartureDate());
 
                 OrderEntity savedOrder = orderRepository.save(order);
                 logger.info("Order created successfully with ID: {}", savedOrder.getId());
